@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Evently — Discover experiences worth remembering.">
+    <title>Evently — Discover Something Extraordinary</title>
+
+    <!-- Editorial typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Announcement bar -->
+    <div class="announcement-bar">
+        <p>THE CITY IS YOURS TO EXPLORE <span>✦</span> FIND YOUR NEXT EXPERIENCE</p>
+    </div>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="#home" class="logo">evently<span>.</span></a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#explore" class="nav-link">Discover</a>
+                <a href="#create" class="nav-link">Create Event</a>
+                <a href="#favourites" class="nav-link">Saved <span id="favouriteCount">0</span></a>
+                <a href="#about" class="nav-link">Our Story</a>
+            </div>
+
+            <a href="#explore" class="nav-cta">Explore Events <span>↗</span></a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow"><span></span> YOUR GUIDE TO WHAT'S HAPPENING</p>
+
+                <h1>
+                    Life is better<br>
+                    <em>experienced.</em>
+                </h1>
+
+                <p class="hero-description">
+                    From inspiring conversations to unforgettable nights,
+                    discover events that make every moment count.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#explore" class="primary-btn">Discover Events <span>↗</span></a>
+                    <a href="#about" class="text-link">Get to know us <span>→</span></a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-image image-main">
+                    <div class="image-caption">
+                        <span>01 / THE EXPERIENCE</span>
+                        <p>Make room for something new.</p>
+                    </div>
+                </div>
+
+                <div class="hero-side-note">
+                    <span class="side-line"></span>
+                    <p>GOOD PEOPLE.<br>GREAT EXPERIENCES.<br>MEMORABLE MOMENTS.</p>
+                </div>
+
+                <div class="hero-number">01</div>
+            </div>
+
+            <div class="hero-bottom">
+                <span>SCROLL TO EXPLORE</span>
+                <span class="scroll-arrow">↓</span>
+                <span>EST. FOR THE CURIOUS</span>
+            </div>
+        </section>
+
+        <!-- Editorial introduction -->
+        <section class="intro-section">
+            <div class="section-label">
+                <span>01</span>
+                <span class="label-line"></span>
+                <span>THE EVENT EDIT</span>
+            </div>
+
+            <div class="intro-content">
+                <h2>
+                    Not just another<br>
+                    day on your <em>calendar.</em>
+                </h2>
+
+                <p>
+                    Find the workshops that spark ideas, the gatherings
+                    that bring people together, and the experiences
+                    you'll talk about long after they're over.
+                </p>
+            </div>
+        </section>
+
+        <!-- Explore events -->
+        <section class="explore-section" id="explore">
+            <div class="section-heading">
+                <div>
+                    <div class="section-label">
+                        <span>02</span>
+                        <span class="label-line"></span>
+                        <span>CURATED FOR YOU</span>
+                    </div>
+
+                    <h2>Discover <em>events.</em></h2>
+                </div>
+
+                <p class="heading-note">
+                    Your next favourite experience<br>
+                    might be closer than you think.
+                </p>
+            </div>
+
+            <!-- Search -->
+            <div class="search-area">
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search events, places or interests..."
+                        aria-label="Search events"
+                    >
+                    <button id="searchBtn" type="button">Search <span>↗</span></button>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="filter-area">
+                <p>EXPLORE BY CATEGORY</p>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-category="all" type="button">All events</button>
+                    <button class="filter-btn" data-category="technology" type="button">Technology</button>
+                    <button class="filter-btn" data-category="business" type="button">Business</button>
+                    <button class="filter-btn" data-category="creative" type="button">Creative</button>
+                    <button class="filter-btn" data-category="education" type="button">Education</button>
+                    <button class="filter-btn" data-category="entertainment" type="button">Entertainment</button>
+                </div>
+            </div>
+
+            <!-- Event cards are rendered by JavaScript -->
+            <div class="events-container" id="eventsContainer">
+                <!-- JavaScript will display events here -->
+            </div>
+
+            <p class="empty-message" id="emptyEventsMessage" hidden>
+                No events found. Try another search or category.
+            </p>
+        </section>
+
+        <!-- Create event -->
+        <section class="create-section" id="create">
+            <div class="create-intro">
+                <div class="section-label">
+                    <span>03</span>
+                    <span class="label-line"></span>
+                    <span>MAKE IT HAPPEN</span>
+                </div>
+
+                <h2>
+                    Have an idea?<br>
+                    <em>Make it an event.</em>
+                </h2>
+
+                <p>
+                    Bring people together around something meaningful.
+                    Create your event and let others discover it.
+                </p>
+
+                <div class="create-decoration">
+                    <span>YOUR IDEA</span>
+                    <span>→</span>
+                    <span>THEIR EXPERIENCE</span>
+                </div>
+            </div>
+
+            <div class="create-form-wrapper">
+                <div class="form-heading">
+                    <span>EVENT SUBMISSION</span>
+                    <span>01 — 05</span>
+                </div>
+
+                <form id="eventForm">
+                    <div class="form-group">
+                        <label for="eventTitle">Event name</label>
+                        <input
+                            type="text"
+                            id="eventTitle"
+                            placeholder="e.g. Web Development Workshop"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventCategory">Category</label>
+                            <select id="eventCategory" required>
+                                <option value="">Select category</option>
+                                <option value="technology">Technology</option>
+                                <option value="business">Business</option>
+                                <option value="creative">Creative</option>
+                                <option value="education">Education</option>
+                                <option value="entertainment">Entertainment</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventDate">Event date</label>
+                            <input type="date" id="eventDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventLocation">Location</label>
+                        <input
+                            type="text"
+                            id="eventLocation"
+                            placeholder="e.g. Karachi, Pakistan"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventDescription">About the event</label>
+                        <textarea
+                            id="eventDescription"
+                            rows="5"
+                            placeholder="Tell people what makes this event worth attending..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="primary-btn submit-btn">
+                        Publish Event <span>↗</span>
+                    </button>
+
+                    <p id="formMessage" class="form-message" role="status"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Favourites -->
+        <section class="favourites-section" id="favourites">
+            <div class="section-heading">
+                <div>
+                    <div class="section-label">
+                        <span>04</span>
+                        <span class="label-line"></span>
+                        <span>YOUR PERSONAL COLLECTION</span>
+                    </div>
+
+                    <h2>Worth <em>remembering.</em></h2>
+                </div>
+
+                <p class="heading-note">
+                    Keep the events you<br>
+                    don't want to miss.
+                </p>
+            </div>
+
+            <div class="events-container favourites-container" id="favouritesContainer">
+                <div class="favourites-empty">
+                    <span class="empty-star">✳</span>
+                    <h3>Your collection starts here.</h3>
+                    <p>Save events you love and find them here whenever you need them.</p>
+                    <a href="#explore" class="text-link">Explore events <span>→</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="about-section" id="about">
+            <div class="about-image">
+                <div class="about-image-text">
+                    <span>THE ART OF SHOWING UP</span>
+                    <p>Be there.<br><em>Be inspired.</em></p>
+                </div>
+            </div>
+
+            <div class="about-content">
+                <div class="section-label">
+                    <span>05</span>
+                    <span class="label-line"></span>
+                    <span>OUR STORY</span>
+                </div>
+
+                <h2>We believe life happens <em>out there.</em></h2>
+
+                <p>
+                    Evently is a place to discover experiences, connect
+                    with new interests, and find opportunities to make
+                    meaningful memories.
+                </p>
+
+                <p>
+                    Whether you're learning something new, meeting
+                    inspiring people, or exploring your city, there's
+                    always something worth showing up for.
+                </p>
+
+                <a href="#explore" class="primary-btn">Find Your Next Event <span>↗</span></a>
+            </div>
+        </section>
+
+        <!-- Closing banner -->
+        <section class="closing-section">
+            <p>THE NEXT GREAT EXPERIENCE IS WAITING.</p>
+            <h2>Make today <em>count.</em></h2>
+            <a href="#explore">Explore Evently <span>↗</span></a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <a href="#home" class="logo footer-logo">evently<span>.</span></a>
+            <p>Discover more. Experience more. Live more.</p>
+            <a href="#home" class="back-to-top">BACK TO TOP ↑</a>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 EVENTLY. ALL RIGHTS RESERVED.</span>
+            <span>MADE FOR THE CURIOUS.</span>
+        </div>
+    </footer>
+
+    <!-- Event details modal -->
+    <div class="event-modal" id="eventModal" aria-hidden="true">
+        <div class="modal-overlay" id="modalOverlay"></div>
+
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="closeModal" type="button" aria-label="Close details">
+                ×
+            </button>
+
+            <div class="modal-topline">
+                <span id="modalCategory">EVENT CATEGORY</span>
+                <span>EVENTLY / DETAILS</span>
+            </div>
+
+            <h2 id="modalTitle">Event title</h2>
+
+            <div class="modal-divider"></div>
+
+            <div class="modal-meta">
+                <div>
+                    <span>DATE</span>
+                    <p id="modalDate"></p>
+                </div>
+
+                <div>
+                    <span>LOCATION</span>
+                    <p id="modalLocation"></p>
+                </div>
+            </div>
+
+            <div class="modal-description-area">
+                <span>ABOUT THIS EXPERIENCE</span>
+                <p id="modalDescription"></p>
+            </div>
+
+            <button class="primary-btn modalCloseBtn" id="modalCloseBtn" type="button">
+                Close Details <span>×</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
