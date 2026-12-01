@@ -1,14 +1,4 @@
-
-/* =========================================
-   EVENTLY — LUXURY EDITORIAL JAVASCRIPT
-   ========================================= */
-
 document.addEventListener("DOMContentLoaded", () => {
-
-    // =====================================
-    // 1. SELECT HTML ELEMENTS
-    // =====================================
-
     const eventsContainer = document.querySelector(".events-container:not(.favourites-container)");
     const favouritesContainer = document.getElementById("favouritesContainer");
     const favouriteCount = document.getElementById("favouriteCount");
@@ -35,11 +25,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
-
-    // =====================================
-    // 2. IMAGE COLLECTION
-    // =====================================
-
     const categoryImages = {
         technology:
             "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900&q=85",
@@ -56,11 +41,6 @@ document.addEventListener("DOMContentLoaded", () => {
         entertainment:
             "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900&q=85"
     };
-
-
-    // =====================================
-    // 3. DEFAULT EVENTS
-    // =====================================
 
     const defaultEvents = [
         {
@@ -131,10 +111,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
 
-    // =====================================
-    // 4. LOCAL STORAGE
-    // =====================================
-
     function readStorage(key, fallback) {
         try {
             const saved = localStorage.getItem(key);
@@ -187,11 +163,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-
-    // =====================================
-    // 5. NORMALIZE SAVED EVENT DATA
-    // =====================================
-
     function normalizeEvent(event, index) {
 
         const title =
@@ -213,13 +184,6 @@ document.addEventListener("DOMContentLoaded", () => {
             event.location ||
             event.eventLocation ||
             "Location not specified";
-
-        /*
-           IMPORTANT:
-           Read the actual description property.
-           Older versions may have saved it under
-           eventDescription, details, or other names.
-        */
 
         const description =
             event.description ??
@@ -252,11 +216,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     saveEvents();
 
-
-    // =====================================
-    // 6. COMBINE ALL EVENTS
-    // =====================================
-
     let allEvents = [];
 
     function refreshEvents() {
@@ -267,12 +226,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     refreshEvents();
-
-
-    // =====================================
-    // 7. HELPER FUNCTIONS
-    // =====================================
-
     function escapeHTML(value) {
         return String(value ?? "").replace(/[&<>"']/g, character => {
             const entities = {
@@ -321,11 +274,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return String(id) === String(eventId);
         });
     }
-
-
-    // =====================================
-    // 8. RENDER EVENT CARDS
-    // =====================================
 
     function createEventCard(event) {
 
@@ -395,11 +343,6 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
     }
 
-
-    // =====================================
-    // 9. DISPLAY EVENTS
-    // =====================================
-
     let activeCategory = "all";
 
     function displayEvents() {
@@ -435,10 +378,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // =====================================
-    // 10. SEARCH
-    // =====================================
-
     searchInput.addEventListener("input", displayEvents);
 
     searchBtn.addEventListener("click", displayEvents);
@@ -448,11 +387,6 @@ document.addEventListener("DOMContentLoaded", () => {
             displayEvents();
         }
     });
-
-
-    // =====================================
-    // 11. CATEGORY FILTERS
-    // =====================================
 
     filterButtons.forEach(button => {
 
@@ -470,11 +404,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-
-    // =====================================
-    // 12. EVENT DETAILS MODAL
-    // =====================================
-
     function openEventDetails(eventId) {
 
         const selectedEvent = allEvents.find(event =>
@@ -490,13 +419,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         modalTitle.textContent =
             selectedEvent.title;
-
-        /*
-           FIX:
-           Use the normalized description field.
-           Do not accidentally display the title,
-           category, or another event property.
-        */
 
         modalDescription.textContent =
             selectedEvent.description ||
@@ -534,11 +456,6 @@ document.addEventListener("DOMContentLoaded", () => {
             closeEventDetails();
         }
     });
-
-
-    // =====================================
-    // 13. FAVOURITES
-    // =====================================
 
     function displayFavourites() {
 
@@ -601,10 +518,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // =====================================
-    // 14. EVENT CARD BUTTONS
-    // =====================================
-
     function handleEventActions(event) {
 
         const button = event.target.closest("button[data-action]");
@@ -629,10 +542,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     favouritesContainer.addEventListener("click", handleEventActions);
 
-
-    // =====================================
-    // 15. CREATE NEW EVENT
-    // =====================================
 
     eventForm.addEventListener("submit", event => {
 
@@ -709,12 +618,6 @@ document.addEventListener("DOMContentLoaded", () => {
             behavior: "smooth"
         });
     });
-
-
-    // =====================================
-    // 16. MOBILE NAVIGATION
-    // =====================================
-
     if (menuToggle && navLinks) {
 
         menuToggle.addEventListener("click", () => {
@@ -735,10 +638,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-
-    // =====================================
-    // 17. INITIALIZE WEBSITE
-    // =====================================
 
     displayEvents();
     displayFavourites();
